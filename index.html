@@ -360,7 +360,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem}
         <ul>
           <li><b>Team leadership:</b> lead the data team from sprint planning and design reviews to go-live, RCAs and runbooks, reporting risks and trade-offs to leadership and clients.</li>
           <li><b>Lakehouse:</b> architected the S3-Parquet → per-sport DuckDB layer behind search and AI stories (25M+ row tables, ~360 GB). Planned the Databricks move (PySpark, Delta Lake, Unity Catalog).</li>
-          <li><b>Ingestion:</b> grew coverage from 3 to 11 sports across Genius Sports and StatCrew feeds, with manifest-driven incremental sync, an idempotent ledger, schema-drift auto-widening and 150+ tests.</li>
+          <li><b>Ingestion:</b> grew coverage from 3 to 11 sports across multiple third-party sports-data providers, with manifest-driven incremental sync, an idempotent ledger, schema-drift auto-widening and 150+ tests.</li>
           <li><b>Data quality:</b> found 2.9M duplicate rows (11% of a core table) and co-built a 53-check validation harness with Slack alerts across 4 systems.</li>
           <li><b>Reliability &amp; cost:</b> fixed a stall that froze 4 of 9 sports for up to 7 days by shrinking payloads 48×. Moved serving from Lambda/EFS to Graviton EC2 + EBS: ~20 s freshness, $2K/month saved, 0 failures in a 3-hour load test.</li>
           <li><b>GenAI guardrails:</b> deterministic MCP tiers and a blocking fact-validation layer cut LLM calls from 11 to 1 per story. Story engine cut candidate stories 5× and Elite query volume 33×.</li>
@@ -383,7 +383,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem}
         <div class="title">AI / MLOps Engineer</div>
         <div class="proj">Cloud Contact-Centre AI</div>
         <ul>
-          <li><b>State government citizen-services WhatsApp bot:</b> initial architect and developer of the AI knowledge base and the API that turns citizens' natural-language questions into matched service documents, served as JSON to the WhatsApp integration.</li>
+          <li><b>State government citizen-services WhatsApp bot:</b> initial architect and developer of the AI knowledge base and the conversational API behind it. It takes each message with its chat history and returns an LLM answer grounded in official service documents, as structured JSON for the WhatsApp team to deliver.</li>
           <li>Built scalable <b>REST, WebSocket and gRPC</b> APIs for streaming and standalone ML inference.</li>
           <li>Turned data scientists' algorithms into <b>faster, production-grade</b> code.</li>
           <li>Owned the full model lifecycle with <b>MLflow, Airflow and CI/CD</b>, monitored with Grafana, Prometheus and New Relic.</li>
@@ -414,7 +414,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem}
     <div class="eyebrow reveal">// featured work</div>
     <h2 class="section-title reveal">Things I've <span class="grad">built &amp; led</span></h2>
     <div class="bento">
-      <div class="card project reveal b-big"><span class="num">★ FEATURED / GOV-TECH · GENAI · OZONETEL</span><h3>Citizen-Services WhatsApp Bot: AI Knowledge Base</h3><p>Initial architect and developer of the AI layer behind a state government's WhatsApp assistant for citizen services. Built the knowledge base of service documents and the API that matches a citizen's natural-language question to the right document and returns it as structured JSON to the WhatsApp integration.</p><div class="big-num grad">Question → JSON</div><div class="big-cap">a citizen asks in plain language; the API returns the right service document</div><div class="tags"><span class="tag">Knowledge Base</span><span class="tag">Semantic Search</span><span class="tag">LLM</span><span class="tag">REST API</span><span class="tag">WhatsApp</span><span class="tag">Python</span></div></div>
+      <div class="card project reveal b-big"><span class="num">★ FEATURED / GOV-TECH · GENAI · OZONETEL</span><h3>Citizen-Services WhatsApp Bot: AI Knowledge Base</h3><p>Initial architect and developer of the AI layer behind a state government's WhatsApp assistant for citizen services. I built the knowledge base of service documents and the conversational API on top of it. The WhatsApp team sends each new message with the conversation history; the API grounds an LLM in the knowledge base and returns a natural-language answer in a structured JSON response, which their platform delivers on WhatsApp.</p><div class="big-num grad">Multi-turn answers</div><div class="big-cap">grounded in official service documents, with full conversation context</div><div class="tags"><span class="tag">Knowledge Base</span><span class="tag">RAG</span><span class="tag">Multi-turn LLM</span><span class="tag">REST API</span><span class="tag">JSON</span><span class="tag">Python</span></div></div>
       <div class="card project reveal b-wide"><span class="num">01 / LAKEHOUSE</span><h3>Sports Data Lakehouse</h3><p>S3-Parquet + DuckLake with per-sport DuckDB serving search and AI stories, fed by resumable, schema-drift-tolerant incremental loads. <a href="#cs-lakehouse" style="color:var(--accent)">Read the case study →</a></p><div class="metric">25M+ rows · $2K/mo saved</div></div>
       <div class="card project reveal"><span class="num">02 / GENAI</span><h3>AI Story Engine &amp; Guardrails</h3><p>Fact-checked AI stories across 20 conferences. <a href="#cs-guardrails" style="color:var(--accent)">Case study →</a></p><div class="metric">11× fewer LLM calls</div></div>
       <div class="card project reveal"><span class="num">03 / VECTOR SEARCH</span><h3>Sport Data Processor</h3><p>Bios and stats from media guides into Milvus for natural-language search.</p><div class="metric">Milvus · LLM extraction</div></div>
@@ -440,7 +440,7 @@ footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.85rem}
         <div><h4>Decisions</h4><ul><li>DuckDB/DuckLake on S3 Parquet as the analytics layer</li><li>Moved serving from Lambda/EFS to <b>Graviton EC2 + EBS</b></li><li>Shrank job payloads 48× to clear the pipeline stall</li><li>Planned the move to Databricks (PySpark, Delta Lake, Unity Catalog)</li></ul></div>
       </div>
       <div class="flow" aria-label="Lakehouse architecture">
-        <div class="node"><b>Source feeds</b><span>Genius · StatCrew</span></div><div class="arr">→</div>
+        <div class="node"><b>Source feeds</b><span>3rd-party data providers</span></div><div class="arr">→</div>
         <div class="node"><b>Incremental sync</b><span>manifest · ledger</span></div><div class="arr">→</div>
         <div class="node hl"><b>S3 Parquet / DuckLake</b><span>25M+ rows · 360 GB</span></div><div class="arr">→</div>
         <div class="node"><b>Per-sport DuckDB</b><span>EC2 + EBS</span></div><div class="arr">→</div>
